@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IBS Store — Électronique et digital</title>
+  <meta name="description" content="Téléphones, écouteurs, montres, enceintes, abonnements et cartes cadeaux. Prix en francs guinéens.">
+  <meta name="theme-color" content="#10121e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Dessins des appareils et icônes, réutilisés dans toute la page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="d-phone" viewBox="0 0 120 120"><rect x="34" y="8" width="52" height="104" rx="12" fill="#10121e"/><rect x="38" y="12" width="44" height="96" rx="8" fill="#2b3050"/><path d="M38 74 82 40v60a8 8 0 0 1-8 8H46a8 8 0 0 1-8-8Z" fill="#ff5b18"/><circle cx="66" cy="38" r="9" fill="#ffc21a"/><rect x="52" y="16" width="16" height="4" rx="2" fill="#10121e"/></symbol>
+    <symbol id="d-buds" viewBox="0 0 120 120"><rect x="22" y="56" width="76" height="52" rx="22" fill="#fff"/><path d="M22 78h76v8a22 22 0 0 1-22 22H44a22 22 0 0 1-22-22Z" fill="#e4ddd4"/><circle cx="60" cy="88" r="3" fill="#ff5b18"/><g fill="#fff" stroke="#e4ddd4" stroke-width="2"><path d="M34 16a13 13 0 0 1 17 12v28h-9V38a13 13 0 0 1-8-22Z"/><path d="M86 16a13 13 0 0 0-17 12v28h9V38a13 13 0 0 0 8-22Z"/></g><circle cx="36" cy="27" r="5" fill="#10121e"/><circle cx="84" cy="27" r="5" fill="#10121e"/></symbol>
+    <symbol id="d-watch" viewBox="0 0 120 120"><path d="M44 4h32l5 32H39ZM39 84h42l-5 32H44Z" fill="#ff5b18"/><rect x="28" y="28" width="64" height="64" rx="19" fill="#10121e"/><rect x="34" y="34" width="52" height="52" rx="14" fill="#2b3050"/><rect x="92" y="50" width="5" height="15" rx="2.5" fill="#10121e"/><circle cx="60" cy="60" r="18" fill="none" stroke="#4a5078" stroke-width="5"/><path d="M60 42a18 18 0 1 1-17 24" fill="none" stroke="#ffc21a" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="d-power" viewBox="0 0 120 120"><rect x="30" y="14" width="60" height="94" rx="13" fill="#10121e"/><rect x="36" y="20" width="48" height="82" rx="8" fill="#23273f"/><path d="m64 36-17 28h12l-4 22 18-29H61Z" fill="#ffc21a"/><rect x="50" y="8" width="20" height="8" rx="2" fill="#8e93ad"/></symbol>
+    <symbol id="d-speaker" viewBox="0 0 120 120"><path d="M40 28c0-26 40-26 40 0" fill="none" stroke="#6670a8" stroke-width="6"/><rect x="12" y="28" width="96" height="70" rx="26" fill="#3f4777"/><circle cx="42" cy="63" r="21" fill="#10121e"/><circle cx="42" cy="63" r="9" fill="#ff5b18"/><circle cx="82" cy="63" r="17" fill="#10121e"/><circle cx="82" cy="63" r="7" fill="#ffc21a"/></symbol>
+    <symbol id="d-charger" viewBox="0 0 120 120"><path d="M60 78v14c0 16 36 18 36-4V58" fill="none" stroke="#10121e" stroke-width="6" stroke-linecap="round"/><rect x="24" y="26" width="54" height="54" rx="13" fill="#fff"/><path d="M24 58h54v9a13 13 0 0 1-13 13H37a13 13 0 0 1-13-13Z" fill="#e4ddd4"/><path d="M38 10h7v17h-7zM57 10h7v17h-7z" fill="#8e93ad"/><path d="m54 35-12 18h9l-3 14 13-19h-9Z" fill="#ff5b18"/><rect x="88" y="38" width="16" height="23" rx="5" fill="#10121e"/><rect x="92" y="29" width="8" height="10" fill="#8e93ad"/></symbol>
+    <symbol id="d-card" viewBox="0 0 120 120"><rect x="8" y="26" width="104" height="68" rx="11" fill="#fff"/><path d="M8 37a11 11 0 0 1 11-11h82a11 11 0 0 1 11 11v10H8Z" fill="#6b4ce6"/><path d="M60 47c-16-20-30-4-14 0Zm0 0c16-20 30-4 14 0Z" fill="none" stroke="#ffc21a" stroke-width="5" stroke-linejoin="round"/><rect x="18" y="62" width="44" height="6" rx="3" fill="#cfcad9"/><rect x="18" y="75" width="28" height="6" rx="3" fill="#e4ddd4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4ZM8.500 10V7a3.500 3.500 0 0 1 7 0v3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  </svg>
+
+  <div class="topbar" aria-label="Informations"><div class="ticker">
+    <p><span>Livraison digitale rapide</span><span>Support WhatsApp 7j/7</span><span>Prix en francs guinéens</span><span>Électronique et digital</span></p>
+    <p aria-hidden="true"><span>Livraison digitale rapide</span><span>Support WhatsApp 7j/7</span><span>Prix en francs guinéens</span><span>Électronique et digital</span></p>
+  </div></div>
+
+  <header><div class="bar">
+    <button id="menuButton" class="icon-button menu-button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menuPanel"><svg><use href="#i-menu"/></svg></button>
+    <a class="brand" href="#home"><i>i</i><span>IBS<span class="orange">STORE</span></span></a>
+    <nav aria-label="Navigation principale"><a href="#catalogue" data-go="Électronique">Électronique</a><a href="#catalogue" data-go="Digital">Digital</a><a href="#conseil">Trouver un produit</a><a href="#how">Comment ça marche</a></nav>
+    <div class="actions">
+      <button id="searchButton" class="icon-button" aria-label="Rechercher un produit"><svg><use href="#i-search"/></svg></button>
+      <button id="cartButton" class="icon-button" aria-label="Ouvrir le panier"><svg><use href="#i-bag"/></svg><b id="cartCount">0</b></button>
+    </div>
+  </div></header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 id="heroTitle">Les bons appareils, <em>sans chercher partout.</em></h1>
+        <p class="lead" id="heroLead">Téléphones, écouteurs, montres, enceintes et batteries. Et tout le digital dans la même boutique.</p>
+        <a href="#catalogue" data-go="Électronique" class="button primary">Voir les appareils <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <svg class="scene" viewBox="0 0 600 470" role="img" aria-label="Un téléphone, une montre, une enceinte, des écouteurs et une batterie présentés sur des socles">
+        <rect x="160" y="14" width="280" height="440" rx="140" fill="#f6d9ca"/>
+        <g class="festive" fill="#b5831a"><circle cx="72" cy="96" r="4"/><circle cx="120" cy="40" r="3"/><circle cx="522" cy="86" r="5"/><circle cx="476" cy="34" r="3"/><circle cx="568" cy="170" r="3"/><circle cx="34" cy="180" r="3"/><path d="m88 130 4 14 14 4-14 4-4 14-4-14-14-4 14-4ZM520 120l5 17 17 5-17 5-5 17-5-17-17-5 17-5Z"/></g>
+        <path d="M28 372v82h184v-82Z" fill="#cfc8e8"/><ellipse cx="120" cy="372" rx="92" ry="17" fill="#f7f6fb"/>
+        <path d="M386 352v102h192V352Z" fill="#cfc8e8"/><ellipse cx="482" cy="352" rx="96" ry="18" fill="#f7f6fb"/>
+        <path d="M188 326v128h224V326Z" fill="#dcd6f0"/><ellipse cx="300" cy="326" rx="112" ry="20" fill="#fff"/>
+        <g fill="#10121e" opacity=".16"><ellipse cx="120" cy="374" rx="50" ry="7"/><ellipse cx="482" cy="354" rx="76" ry="8"/><ellipse cx="300" cy="329" rx="62" ry="8"/></g>
+        <use href="#d-watch" x="32" y="205" width="176" height="176"/>
+        <use href="#d-speaker" x="376" y="183" width="212" height="212"/>
+        <use href="#d-phone" x="148" y="46" width="304" height="304"/>
+        <g fill="#10121e" opacity=".16"><ellipse cx="250" cy="458" rx="46" ry="6"/><ellipse cx="352" cy="458" rx="36" ry="6"/></g>
+        <use href="#d-buds" x="188" y="346" width="124" height="124"/>
+        <use href="#d-power" x="292" y="346" width="122" height="122"/>
+      </svg>
+    </section>
+
+    <section class="wrap univers" id="univers">
+      <h2 class="title"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 2.500 8.500L23 12l-8.500 2.500L12 23l-2.500-8.500L1 12l8.500-2.500Z"/></svg>Nos appareils<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 2.500 8.500L23 12l-8.500 2.500L12 23l-2.500-8.500L1 12l8.500-2.500Z"/></svg></h2>
+      <div class="tiles">
+        <a class="tile" style="--tint:#f6d9ca" href="#catalogue" data-go="Téléphones"><strong>Téléphones</strong><svg class="pic" aria-hidden="true"><use href="#d-phone"/></svg><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="tile" style="--tint:#cdd4f0" href="#catalogue" data-go="Son"><strong>Son</strong><svg class="pic" aria-hidden="true"><use href="#d-buds"/></svg><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="tile" style="--tint:#f4e3b4" href="#catalogue" data-go="Montres"><strong>Montres</strong><svg class="pic" aria-hidden="true"><use href="#d-watch"/></svg><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="tile" style="--tint:#d3e6dc" href="#catalogue" data-go="Énergie"><strong>Énergie</strong><svg class="pic" aria-hidden="true"><use href="#d-power"/></svg><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <a class="digital" href="#catalogue" data-go="Digital"><span><strong>Et aussi, tout le digital</strong><small>Abonnements, cartes cadeaux, logiciels et formations tech</small></span><svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+
+    <section class="wrap catalogue" id="catalogue">
+      <div class="section-head"><h2 class="title"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 2.500 8.500L23 12l-8.500 2.500L12 23l-2.500-8.500L1 12l8.500-2.500Z"/></svg>La boutique<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 2.500 8.500L23 12l-8.500 2.500L12 23l-2.500-8.500L1 12l8.500-2.500Z"/></svg></h2><label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit"></label></div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrer les produits"></div>
+      <div id="products" aria-live="polite"></div>
+    </section>
+
+    <section class="conseil" id="conseil"><div class="wrap">
+      <div class="conseil-copy"><h2>Vous hésitez&nbsp;?</h2><p>Deux questions, et on vous montre ce qui vous correspond.</p></div>
+      <div id="quiz" class="quiz" aria-live="polite"></div>
+    </div></section>
+
+    <section class="brands" aria-label="Marques disponibles"><div class="ticker" id="brands"></div></section>
+
+    <section class="wrap steps" id="how">
+      <h2 class="title"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 2.500 8.500L23 12l-8.500 2.500L12 23l-2.500-8.500L1 12l8.500-2.500Z"/></svg>Votre achat en 3 étapes<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 2.500 8.500L23 12l-8.500 2.500L12 23l-2.500-8.500L1 12l8.500-2.500Z"/></svg></h2>
+      <ol>
+        <li><h3>Choisissez</h3><p>Parcourez la boutique ou répondez à deux questions pour être guidé.</p></li>
+        <li><h3>Commandez</h3><p>Les formations se paient en ligne. Pour le reste, envoyez votre panier sur WhatsApp.</p></li>
+        <li><h3>Recevez</h3><p>Les formations s’ouvrent après paiement. Les codes et accès arrivent par message.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap"><div class="cta"><div><h2>Une question avant de commander&nbsp;?</h2><p>Écrivez-nous, nous répondons tous les jours.</p></div><button id="contact" class="button dark">Écrire sur WhatsApp <svg><use href="#i-arrow"/></svg></button></div></section>
+  </main>
+
+  <footer><a class="brand" href="#home"><i>i</i><span>IBS<span class="orange">STORE</span></span></a><p>Appareils électroniques et produits digitaux.</p><small>© 2026 IBS Store. Tous droits réservés.</small></footer>
+
+  <aside id="menuPanel" class="panel left" role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <div class="panel-title"><h2>Menu</h2><button class="icon-button" data-close aria-label="Fermer le menu"><svg><use href="#i-close"/></svg></button></div>
+    <div class="menu-links"><a href="#catalogue" data-go="Électronique">Électronique</a><a class="sub" href="#catalogue" data-go="Téléphones">Téléphones</a><a class="sub" href="#catalogue" data-go="Son">Son</a><a class="sub" href="#catalogue" data-go="Montres">Montres</a><a class="sub" href="#catalogue" data-go="Énergie">Énergie</a><a href="#catalogue" data-go="Digital">Digital</a><a class="sub" href="#catalogue" data-go="Formations tech">Formations tech</a><a class="sub" href="#catalogue" data-go="Abonnements">Abonnements</a><a class="sub" href="#catalogue" data-go="Cartes cadeaux">Cartes cadeaux</a><a class="sub" href="#catalogue" data-go="Logiciels">Logiciels</a><a class="sub" href="#catalogue" data-go="Jeux">Jeux</a><a href="#conseil">Trouver un produit</a><a href="#how">Comment ça marche</a></div>
+  </aside>
+  <aside id="cartPanel" class="panel right" role="dialog" aria-modal="true" aria-label="Panier" inert>
+    <div class="panel-title"><h2>Votre panier</h2><button class="icon-button" data-close aria-label="Fermer le panier"><svg><use href="#i-close"/></svg></button></div>
+    <div id="cartItems"></div>
+    <div id="cartEmpty" class="empty">Votre panier est vide.<br><a href="#catalogue">Voir les produits</a></div>
+    <div id="cartFooter" class="cart-footer"><p><span>Total</span><strong id="cartTotal">0 GNF</strong></p><button id="checkout" class="button primary">Commander sur WhatsApp <svg><use href="#i-arrow"/></svg></button></div>
+  </aside>
+  <div id="overlay"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
