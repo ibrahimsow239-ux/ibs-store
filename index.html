@@ -28,6 +28,17 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
   </svg>
 
+  <!-- Écran d'entrée : mettre deux photos dans img/entree-haut.jpg et img/entree-bas.jpg ; sans elles, les dessins s'affichent -->
+  <div id="portail" class="portail" role="dialog" aria-modal="true" aria-labelledby="portailTitre">
+    <div class="moitie haut"><svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#d-phone" x="150" y="20" width="330" height="330" transform="rotate(-14 315 185)"/><use href="#d-watch" x="-30" y="110" width="200" height="200" transform="rotate(12 70 210)"/></svg><img src="https://images.unsplash.com/photo-1565205053315-c52c1e9c5112?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1565205053315-c52c1e9c5112?auto=format&fit=crop&q=70&w=900 900w, https://images.unsplash.com/photo-1565205053315-c52c1e9c5112?auto=format&fit=crop&q=70&w=1800 1800w" sizes="100vw" alt="" onerror="this.remove()"></div>
+    <div class="moitie bas"><svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#d-speaker" x="-40" y="-40" width="260" height="260" transform="rotate(-8 90 90)"/><use href="#d-buds" x="230" y="-10" width="190" height="190" transform="rotate(10 325 85)"/></svg><img src="https://images.unsplash.com/photo-1722439667098-f32094e3b1d4?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1722439667098-f32094e3b1d4?auto=format&fit=crop&q=70&w=900 900w, https://images.unsplash.com/photo-1722439667098-f32094e3b1d4?auto=format&fit=crop&q=70&w=1800 1800w" sizes="100vw" alt="" onerror="this.remove()"></div>
+    <a class="brand portail-logo" href="#home" tabindex="-1"><i>i</i><span>IBS<span class="orange">STORE</span></span></a>
+    <div class="centre">
+      <h1 id="portailTitre">Bienvenue chez IBS Store, les appareils et le digital qui vous simplifient la vie.</h1>
+      <button id="entrer" class="bouton" type="button">Découvrir la boutique</button>
+    </div>
+  </div>
+
   <div class="topbar" aria-label="Informations"><div class="ticker">
     <p><span>Livraison digitale rapide</span><span>Support WhatsApp 7j/7</span><span>Prix en francs guinéens</span><span>Électronique et digital</span></p>
     <p aria-hidden="true"><span>Livraison digitale rapide</span><span>Support WhatsApp 7j/7</span><span>Prix en francs guinéens</span><span>Électronique et digital</span></p>
@@ -69,10 +80,10 @@
     <section class="wrap univers" id="univers">
       <h2 class="title"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 2.500 8.500L23 12l-8.500 2.500L12 23l-2.500-8.500L1 12l8.500-2.500Z"/></svg>Nos appareils<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 2.500 8.500L23 12l-8.500 2.500L12 23l-2.500-8.500L1 12l8.500-2.500Z"/></svg></h2>
       <div class="tiles">
-        <a class="tile" style="--tint:#f6d9ca" href="#catalogue" data-go="Téléphones"><strong>Téléphones</strong><svg class="pic" aria-hidden="true"><use href="#d-phone"/></svg><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-        <a class="tile" style="--tint:#cdd4f0" href="#catalogue" data-go="Son"><strong>Son</strong><svg class="pic" aria-hidden="true"><use href="#d-buds"/></svg><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-        <a class="tile" style="--tint:#f4e3b4" href="#catalogue" data-go="Montres"><strong>Montres</strong><svg class="pic" aria-hidden="true"><use href="#d-watch"/></svg><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-        <a class="tile" style="--tint:#d3e6dc" href="#catalogue" data-go="Énergie"><strong>Énergie</strong><svg class="pic" aria-hidden="true"><use href="#d-power"/></svg><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="tile" style="--tint:#f6d9ca" href="#catalogue" data-go="Téléphones"><strong>Téléphones</strong><img class="pic" src="https://images.unsplash.com/photo-1645186158654-cfa982280fb2?auto=format&fit=crop&q=70&w=500" srcset="https://images.unsplash.com/photo-1645186158654-cfa982280fb2?auto=format&fit=crop&q=70&w=500 500w, https://images.unsplash.com/photo-1645186158654-cfa982280fb2?auto=format&fit=crop&q=70&w=900 900w" sizes="(min-width:900px) 25vw, 66vw" alt="Smartphone tenu en main" loading="lazy"><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="tile" style="--tint:#cdd4f0" href="#catalogue" data-go="Son"><strong>Son</strong><img class="pic" src="https://images.unsplash.com/photo-1505740106531-4243f3831c78?auto=format&fit=crop&q=70&w=500" srcset="https://images.unsplash.com/photo-1505740106531-4243f3831c78?auto=format&fit=crop&q=70&w=500 500w, https://images.unsplash.com/photo-1505740106531-4243f3831c78?auto=format&fit=crop&q=70&w=900 900w" sizes="(min-width:900px) 25vw, 66vw" alt="Casque audio sans fil" loading="lazy"><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="tile" style="--tint:#f4e3b4" href="#catalogue" data-go="Montres"><strong>Montres</strong><img class="pic" src="https://images.unsplash.com/photo-1660844817855-3ecc7ef21f12?auto=format&fit=crop&q=70&w=500" srcset="https://images.unsplash.com/photo-1660844817855-3ecc7ef21f12?auto=format&fit=crop&q=70&w=500 500w, https://images.unsplash.com/photo-1660844817855-3ecc7ef21f12?auto=format&fit=crop&q=70&w=900 900w" sizes="(min-width:900px) 25vw, 66vw" alt="Montre connectée" loading="lazy"><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="tile" style="--tint:#d3e6dc" href="#catalogue" data-go="Énergie"><strong>Énergie</strong><img class="pic" src="https://images.unsplash.com/photo-1706275400998-7fc21c8cd8ed?auto=format&fit=crop&q=70&w=500" srcset="https://images.unsplash.com/photo-1706275400998-7fc21c8cd8ed?auto=format&fit=crop&q=70&w=500 500w, https://images.unsplash.com/photo-1706275400998-7fc21c8cd8ed?auto=format&fit=crop&q=70&w=900 900w" sizes="(min-width:900px) 25vw, 66vw" alt="Batterie externe et câble" loading="lazy"><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
       </div>
       <a class="digital" href="#catalogue" data-go="Digital"><span><strong>Et aussi, tout le digital</strong><small>Abonnements, cartes cadeaux, logiciels et formations tech</small></span><svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
@@ -99,10 +110,15 @@
       </ol>
     </section>
 
-    <section class="wrap"><div class="cta"><div><h2>Une question avant de commander&nbsp;?</h2><p>Écrivez-nous, nous répondons tous les jours.</p></div><button id="contact" class="button dark">Écrire sur WhatsApp <svg><use href="#i-arrow"/></svg></button></div></section>
+    <section class="wrap"><div class="cta"><div><h2>Une question avant de commander&nbsp;?</h2><p>Écrivez-nous, nous répondons tous les jours.</p></div><button data-wa class="button dark">Écrire sur WhatsApp <svg><use href="#i-arrow"/></svg></button></div></section>
   </main>
 
-  <footer><a class="brand" href="#home"><i>i</i><span>IBS<span class="orange">STORE</span></span></a><p>Appareils électroniques et produits digitaux.</p><small>© 2026 IBS Store. Tous droits réservés.</small></footer>
+  <footer>
+    <div><a class="brand" href="#home"><i>i</i><span>IBS<span class="orange">STORE</span></span></a><p style="margin-top:14px;max-width:30ch">Appareils électroniques et produits digitaux, avec des prix en francs guinéens.</p></div>
+    <div><h3>Boutique</h3><nav aria-label="Boutique"><a href="#catalogue" data-go="Électronique">Électronique</a><a href="#catalogue" data-go="Formations tech">Formations tech</a><a href="#catalogue" data-go="Abonnements">Abonnements et cartes</a></nav></div>
+    <div><h3>Aide</h3><nav aria-label="Aide"><a href="#how">Comment ça marche</a><a href="#conseil">Trouver un produit</a><button data-wa>Écrire sur WhatsApp</button></nav></div>
+    <small class="legal">© 2026 IBS Store. Tous droits réservés.</small>
+  </footer>
 
   <aside id="menuPanel" class="panel left" role="dialog" aria-modal="true" aria-label="Menu" inert>
     <div class="panel-title"><h2>Menu</h2><button class="icon-button" data-close aria-label="Fermer le menu"><svg><use href="#i-close"/></svg></button></div>

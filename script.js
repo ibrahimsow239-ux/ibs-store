@@ -42,7 +42,7 @@ const plain=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 let active='Tout',query='';
 
 // ----- Catalogue -----
-const card=p=>`<article class="product"><div class="product-visual${p.art?' art':''}" style="--color:${p.color}">${p.img?`<img src="${COVERS+p.img}" alt="" loading="lazy">`:p.art?`<svg aria-hidden="true"><use href="#${p.art}"/></svg>`:`<span>${p.logo}</span>`}${p.price===null?`<button class="add" data-ask="${p.id}" aria-label="Demander le prix : ${p.name}">Demander le prix</button>`:p.buy?`<a class="add" href="${CHARIOW+p.buy}" target="_blank" rel="noopener" aria-label="Acheter ${p.name}">Acheter</a>`:`<button class="add" data-add="${p.id}" aria-label="Ajouter ${p.name} au panier"><svg aria-hidden="true"><use href="#i-bag"/></svg>Ajouter</button>`}</div><h3>${p.name}</h3><p class="type">${p.type}</p>${p.price===null?'':`<p class="price">${money(p.price)}</p>`}</article>`;
+const card=p=>`<article class="product"><div class="product-visual${p.art?' art':''}" style="--color:${p.color}">${p.img?`<img src="${COVERS+p.img}" alt="" loading="lazy">`:p.art?`<svg aria-hidden="true"><use href="#${p.art}"/></svg>`:`<div class="gift" style="--brand:${p.color}"><i></i><span>${p.logo}</span><small>${p.category}</small></div>`}${p.price===null?`<button class="add" data-ask="${p.id}" aria-label="Demander le prix : ${p.name}">Demander le prix</button>`:p.buy?`<a class="add" href="${CHARIOW+p.buy}" target="_blank" rel="noopener" aria-label="Acheter ${p.name}">Acheter</a>`:`<button class="add" data-add="${p.id}" aria-label="Ajouter ${p.name} au panier"><svg aria-hidden="true"><use href="#i-bag"/></svg>Ajouter</button>`}</div><h3>${p.name}</h3><p class="type">${p.type}</p>${p.price===null?'<p class="ask">Prix sur demande</p>':`<p class="price">${money(p.price)}</p>`}</article>`;
 function renderProducts(){
   $('#filters').innerHTML=filters.map(f=>`<button data-go="${f}" aria-pressed="${f===active||(f==='Électronique'&&products.some(p=>p.universe===f&&p.type===active))}">${f}</button>`).join('');
   if(active==='Tout'&&!query){
@@ -78,7 +78,7 @@ function whatsapp(text){
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,'_blank','noopener');
 }
 $('#checkout').onclick=()=>whatsapp(`Bonjour IBS Store, je souhaite commander :\n${lines().map(p=>`- ${p.qty} x ${p.name} (${p.type}) : ${money(p.price*p.qty)}`).join('\n')}\nTotal : ${money(total())}`);
-$('#contact').onclick=()=>whatsapp('Bonjour IBS Store, j’ai une question.');
+document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>whatsapp('Bonjour IBS Store, j’ai une question.'));
 
 // ----- Conseiller -----
 const questions=[
@@ -125,6 +125,12 @@ document.addEventListener('click',e=>{
 });
 $('#search').oninput=e=>{query=e.target.value.trim();renderProducts()};
 $('#searchButton').onclick=()=>{$('#catalogue').scrollIntoView();$('#search').focus({preventScroll:true})};
+
+// ----- Écran d'entrée : une fois par visite -----
+const portail=$('#portail');
+let vu=false;try{vu=sessionStorage.getItem('ibs-entree')==='1'}catch{}
+function entrer(){portail.classList.add('ouvert');portail.inert=true;document.body.classList.remove('locked');try{sessionStorage.setItem('ibs-entree','1')}catch{}}
+if(vu)portail.remove();else{document.body.classList.add('locked');$('#entrer').focus();$('#entrer').onclick=entrer;portail.addEventListener('keydown',e=>{if(e.key==='Escape')entrer()})}
 
 // ----- Accueil de saison : du 1er décembre au 5 janvier -----
 const now=new Date(),festive=now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=5);
