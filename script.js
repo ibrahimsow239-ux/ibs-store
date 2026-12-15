@@ -1,75 +1,175 @@
-// ===== RÉGLAGES =====
-// Numéro WhatsApp de vente, indicatif compris, sans + ni espaces. Exemple : '224XXXXXXXXX'
+// =====================================================================
+// RÉGLAGES — c'est ici que tu modifies la boutique
+// =====================================================================
+
+// Numéro WhatsApp de vente, indicatif compris, sans + ni espaces.
 const WHATSAPP='224662050141';
 
-// Boutique Chariow : les produits avec « buy » s'achètent et se paient directement là-bas.
-// Leurs prix sont recopiés ici : à mettre à jour si tu les changes dans Chariow.
-const CHARIOW='https://unnykcas.mychariow.shop/';
-const COVERS='https://images.chariowcdn.com/cdn-cgi/image/format=auto,onerror=redirect,quality=medium-high,slow-connection-quality=50,width=500/https://assets.chariowcdn.com/assets/store_5tch3ruhqpj4/';
+// Photos : identifiant d'une photo Unsplash (photo-XXXX) ou adresse complète d'une image (https://... ou img/mon-produit.jpg).
+const photo=(src,w=600)=>src.startsWith('http')||src.includes('/')?src:`https://images.unsplash.com/photo-${src}?auto=format&fit=crop&q=70&w=${w}`;
 
-// Pour un produit sans prix, mettre price:null : le bouton devient « Demander le prix » et ouvre WhatsApp.
+// Les univers affichés en grandes cartes sur l'accueil.
+const UNIVERS=[
+ {name:'Téléphones',tint:'#f6d9ca',img:'1645186158654-cfa982280fb2',alt:'Smartphone tenu en main'},
+ {name:'Son',tint:'#cdd4f0',img:'1505740106531-4243f3831c78',alt:'Casque audio sans fil'},
+ {name:'Montres',tint:'#f4e3b4',img:'1660844817855-3ecc7ef21f12',alt:'Montre connectée'},
+ {name:'Enceintes',tint:'#e3d9f1',img:'1507878566509-a0dbe19677a5',alt:'Enceinte portable'},
+ {name:'Énergie',tint:'#d3e6dc',img:'1706275400998-7fc21c8cd8ed',alt:'Batterie externe'},
+ {name:'Accessoires',tint:'#f3d9de',img:'1725304382197-663ae3864750',alt:'Chargeur de téléphone'}
+];
+
+// LES APPAREILS — exemples à remplacer par tes vrais produits.
+// price:null  → « Prix sur demande » (le client demande sur WhatsApp)
+// old         → ancien prix barré (promo), facultatif
+// badge       → petite étiquette : 'Nouveau', 'Promo', 'Populaire'…
+// fav:true    → apparaît dans « Nos coups de cœur »
+// with        → numéros des produits proposés dans « Souvent achetés ensemble »
+// uses / tier → pour le questionnaire « Trouver mon téléphone »
+//   uses : 'photo', 'jeux', 'batterie', 'simple'   tier : 'eco', 'mid', 'top'
 const products=[
- {id:206,universe:'Digital',name:'Formation MikroTik',category:'Formations tech',type:'250 vidéos · Réseau',price:70000,color:'#b9b3d6',img:'KUpnvxQMbn2lpzEfMlUxDfTuUjqKRyhWj7t2YbXg.jpg',buy:'prd_zhgrcq1n',goals:['learn']},
- {id:207,universe:'Digital',name:'Monétiser son compte TikTok',category:'Formations tech',type:'Formation · Réseaux sociaux',price:50000,color:'#b9b3d6',img:'c9Ey5MywupdsyKoEbUjkADWRpOZ7N6WL3YXIC7Xa.jpg',buy:'prd_6teo4qyl',goals:['learn']},
- {id:209,universe:'Digital',name:'Guide complet Claude IA',category:'Formations tech',type:'Ebook · Intelligence artificielle',price:50000,color:'#b9b3d6',img:'dqRC8XI58X2EgNgfpfhoGMLGSGg4eQFzdBdMxKbN.jpg',buy:'prd_2zfisvba',goals:['learn']},
- {id:1,universe:'Digital',name:'Netflix Premium',category:'Abonnements',type:'1 mois · 4 écrans',price:35000,color:'#c90812',logo:'NETFLIX',goals:['fun']},
- {id:2,universe:'Digital',name:'Spotify Premium',category:'Abonnements',type:'1 mois · Compte individuel',price:18000,color:'#117a37',logo:'Spotify',goals:['fun']},
- {id:3,universe:'Digital',name:'Canva Pro',category:'Abonnements',type:'1 mois · Accès Pro',price:22000,color:'#6b4ce6',logo:'Canva',goals:['work']},
- {id:4,universe:'Digital',name:'Carte cadeau Google Play',category:'Cartes cadeaux',type:'Valeur : 50 000 GNF',price:53000,color:'#1270c2',logo:'Google Play',goals:['gift']},
- {id:5,universe:'Digital',name:'Microsoft 365 Personnel',category:'Logiciels',type:'1 an · 1 utilisateur',price:85000,color:'#1769e0',logo:'Microsoft 365',goals:['work']},
- {id:6,universe:'Digital',name:'Carte cadeau Steam',category:'Jeux',type:'Valeur : 10 €',price:115000,color:'#12354c',logo:'STEAM',goals:['fun','gift']},
- {id:7,universe:'Digital',name:'YouTube Premium',category:'Abonnements',type:'1 mois · Sans publicité',price:23000,color:'#b3261e',logo:'YouTube',goals:['fun']},
- {id:8,universe:'Digital',name:'Carte cadeau Apple',category:'Cartes cadeaux',type:'Valeur : 25 €',price:315000,color:'#40434a',logo:'Apple',goals:['gift']},
- // Exemples à remplacer par les vrais appareils (nom, modèle, prix)
- {id:101,universe:'Électronique',name:'Smartphone',category:'Électronique',type:'Téléphones',price:null,color:'#ffd9c7',art:'d-phone',goals:['gear']},
- {id:102,universe:'Électronique',name:'Écouteurs sans fil',category:'Électronique',type:'Son',price:null,color:'#b9c3ea',art:'d-buds',goals:['gear']},
- {id:103,universe:'Électronique',name:'Montre connectée',category:'Électronique',type:'Montres',price:null,color:'#f6dc94',art:'d-watch',goals:['gear']},
- {id:104,universe:'Électronique',name:'Enceinte Bluetooth',category:'Électronique',type:'Son',price:null,color:'#b9dccb',art:'d-speaker',goals:['gear']},
- {id:105,universe:'Électronique',name:'Batterie externe',category:'Électronique',type:'Énergie',price:null,color:'#ddd0ef',art:'d-power',goals:['gear']},
- {id:106,universe:'Électronique',name:'Chargeur rapide',category:'Électronique',type:'Énergie',price:null,color:'#a9d3e0',art:'d-charger',goals:['gear']}
-];
-const filters=['Tout','Électronique','Formations tech','Abonnements','Cartes cadeaux','Logiciels','Jeux'];
+ {id:101,cat:'Téléphones',name:'Smartphone Photo Pro',line:'Triple appareil photo · Grand écran',price:null,img:'1738830251513-a7bfef4b53c6',badge:'Nouveau',fav:true,
+  specs:['Triple appareil photo pour des photos nettes','Grand écran lumineux','Double SIM','Charge rapide'],colors:['Noir','Argent'],with:[113,112,105],uses:['photo','jeux'],tier:'top'},
+ {id:102,cat:'Téléphones',name:'Smartphone Écran XL',line:'Grand écran · Batterie longue durée',price:null,img:'1612442443556-09b5b309e637',fav:true,
+  specs:['Écran XL pour les vidéos et les jeux','Batterie qui tient la journée','Double SIM','Bonne mémoire de stockage'],colors:['Noir','Bleu'],with:[113,111,104],uses:['jeux','batterie'],tier:'mid'},
+ {id:103,cat:'Téléphones',name:'Smartphone Couleur',line:'Design fin · Bon appareil photo',price:null,img:'1746123726090-c8e262cb3341',badge:'Populaire',
+  specs:['Design fin et léger','Appareil photo de qualité','Double SIM','Reconnaissance faciale'],colors:['Violet','Noir'],with:[104,113,112],uses:['photo','simple'],tier:'mid'},
+ {id:114,cat:'Téléphones',name:'Smartphone Essentiel',line:'Simple · Fiable · Économique',price:null,img:'1598965402089-897ce52e8355',
+  specs:['Idéal pour appels, WhatsApp et réseaux sociaux','Batterie endurante','Double SIM','Prise en main facile'],colors:['Noir'],with:[112,113,111],uses:['simple','batterie'],tier:'eco'},
+ {id:104,cat:'Son',name:'Écouteurs sans fil',line:'Bluetooth · Boîtier de charge',price:null,img:'1632200004922-bc18602c79fc',badge:'Populaire',fav:true,
+  specs:['Connexion Bluetooth instantanée','Boîtier de charge de poche','Micro pour les appels','Son clair et basses profondes'],colors:['Noir','Blanc'],with:[101,107,111]},
+ {id:105,cat:'Son',name:'Écouteurs Sport',line:'Maintien sûr · Autonomie longue',price:null,img:'1606220945770-b5b6c2c55bf1',
+  specs:['Maintien sûr pendant le sport','Résistants à la transpiration','Longue autonomie','Commandes tactiles'],colors:['Noir'],with:[108,111]},
+ {id:106,cat:'Son',name:'Casque sans fil',line:'Confort · Réduction de bruit',price:null,img:'1583394838336-acd977736f90',fav:true,
+  specs:['Coussinets confortables','Réduction du bruit ambiant','Pliable pour le transport','Longue autonomie'],colors:['Noir','Argent'],with:[101,111]},
+ {id:107,cat:'Montres',name:'Montre connectée',line:'Notifications · Santé · Sport',price:null,img:'1624096104992-9b4fa3a279dd',badge:'Nouveau',fav:true,
+  specs:['Notifications d’appels et de messages','Suivi des pas, du sommeil et du cœur','Plusieurs modes sport','Bracelet interchangeable'],colors:['Noir','Rose'],with:[104,111]},
+ {id:108,cat:'Montres',name:'Montre Sport',line:'Robuste · Grande autonomie',price:null,img:'1551816230-ef5deaed4a26',
+  specs:['Boîtier robuste','Plusieurs jours d’autonomie','Suivi d’activité','Résistante aux éclaboussures'],colors:['Noir'],with:[105,111]},
+ {id:109,cat:'Enceintes',name:'Enceinte lumineuse',line:'Bluetooth · Lumières LED',price:null,img:'1589003077984-894e133dabab',fav:true,
+  specs:['Son puissant','Lumières LED d’ambiance','Connexion Bluetooth','Batterie rechargeable'],colors:['Noir'],with:[110,111]},
+ {id:110,cat:'Enceintes',name:'Enceinte compacte',line:'Petite · Facile à emporter',price:null,img:'1582978571763-2d039e56f0c3',
+  specs:['Format de poche','Son clair','Connexion Bluetooth','Batterie rechargeable'],colors:['Blanc','Gris'],with:[104,109]},
+ {id:111,cat:'Énergie',name:'Batterie externe',line:'Recharge plusieurs fois',price:null,img:'1706275399494-fb26bbc5da63',fav:true,
+  specs:['Recharge le téléphone plusieurs fois','Deux ports USB','Témoin de charge','Format compact'],colors:['Argent'],with:[112,113]},
+ {id:115,cat:'Énergie',name:'Batterie 3 câbles',line:'Câbles intégrés · Pour tous les téléphones',price:null,img:'1760708825913-65a50b3dc39b',
+  specs:['Trois câbles intégrés','Compatible avec la plupart des téléphones','Format plat','Témoin de charge'],colors:['Blanc'],with:[111,112]},
+ {id:112,cat:'Accessoires',name:'Chargeur rapide',line:'Charge rapide · Prise murale',price:null,img:'1586254116951-5263e2cdb44c',
+  specs:['Charge rapide','Protection contre la surchauffe','Format compact','Compatible avec la plupart des téléphones'],colors:['Blanc'],with:[113,111]},
+ {id:113,cat:'Accessoires',name:'Câble de charge',line:'Solide · Charge et transfert',price:null,img:'1603539444875-76e7684265f6',
+  specs:['Câble renforcé','Charge et transfert de données','Plusieurs longueurs','Plusieurs connecteurs'],colors:['Blanc'],with:[112,111]},
 
-const rails=[
- {title:'Électronique',go:'Électronique',big:true,has:p=>p.universe==='Électronique'},
- {title:'Formations tech',go:'Formations tech',has:p=>p.buy},
- {title:'Abonnements et cartes',go:'Digital',has:p=>p.universe==='Digital'&&!p.buy}
+ // ----- Digital (accessible par « Et aussi, le digital ») -----
+ {id:206,cat:'Digital',name:'Formation MikroTik',line:'250 vidéos · Réseau',price:70000,img:'https://images.chariowcdn.com/cdn-cgi/image/format=auto,quality=medium-high,width=500/https://assets.chariowcdn.com/assets/store_5tch3ruhqpj4/KUpnvxQMbn2lpzEfMlUxDfTuUjqKRyhWj7t2YbXg.jpg',buy:'prd_zhgrcq1n'},
+ {id:207,cat:'Digital',name:'Monétiser son compte TikTok',line:'Formation · Réseaux sociaux',price:50000,img:'https://images.chariowcdn.com/cdn-cgi/image/format=auto,quality=medium-high,width=500/https://assets.chariowcdn.com/assets/store_5tch3ruhqpj4/c9Ey5MywupdsyKoEbUjkADWRpOZ7N6WL3YXIC7Xa.jpg',buy:'prd_6teo4qyl'},
+ {id:209,cat:'Digital',name:'Guide complet Claude IA',line:'Ebook · Intelligence artificielle',price:50000,img:'https://images.chariowcdn.com/cdn-cgi/image/format=auto,quality=medium-high,width=500/https://assets.chariowcdn.com/assets/store_5tch3ruhqpj4/dqRC8XI58X2EgNgfpfhoGMLGSGg4eQFzdBdMxKbN.jpg',buy:'prd_2zfisvba'},
+ {id:1,cat:'Digital',name:'Netflix Premium',line:'1 mois · 4 écrans',price:35000,logo:'NETFLIX',color:'#c90812'},
+ {id:2,cat:'Digital',name:'Spotify Premium',line:'1 mois · Compte individuel',price:18000,logo:'Spotify',color:'#117a37'},
+ {id:3,cat:'Digital',name:'Canva Pro',line:'1 mois · Accès Pro',price:22000,logo:'Canva',color:'#6b4ce6'},
+ {id:4,cat:'Digital',name:'Carte cadeau Google Play',line:'Valeur : 50 000 GNF',price:53000,logo:'Google Play',color:'#1270c2'},
+ {id:5,cat:'Digital',name:'Microsoft 365 Personnel',line:'1 an · 1 utilisateur',price:85000,logo:'Microsoft 365',color:'#1769e0'},
+ {id:6,cat:'Digital',name:'Carte cadeau Steam',line:'Valeur : 10 €',price:115000,logo:'STEAM',color:'#12354c'},
+ {id:7,cat:'Digital',name:'YouTube Premium',line:'1 mois · Sans publicité',price:23000,logo:'YouTube',color:'#b3261e'},
+ {id:8,cat:'Digital',name:'Carte cadeau Apple',line:'Valeur : 25 €',price:315000,logo:'Apple',color:'#40434a'}
 ];
+const CHARIOW='https://unnykcas.mychariow.shop/';
+
+// Les packs : numéros des produits qui les composent. price:null → prix demandé sur WhatsApp.
+const PACKS=[
+ {name:'Pack Essentiel',text:'Un nouveau téléphone prêt à l’emploi.',items:[114,112,113],price:null,tint:'#f6d9ca'},
+ {name:'Pack Musique',text:'Le son partout, à la maison comme dehors.',items:[104,109],price:null,tint:'#cdd4f0'},
+ {name:'Pack Sport',text:'Pour bouger connecté, sans tomber en panne.',items:[108,105,111],price:null,tint:'#d3e6dc'}
+];
+
+// Bandeau des marques : à adapter aux marques que tu vends vraiment.
+const BRANDS=['Samsung','Tecno','Infinix','Xiaomi','itel','Oraimo','JBL','Apple'];
+
+// Avis clients : la section reste cachée tant que la liste est vide.
+// Exemple : {nom:'Mariama', lieu:'Kaloum', texte:'Téléphone reçu le jour même, très bon conseil.'}
+const AVIS=[];
+
+// =====================================================================
 
 const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('fr-FR')+' GNF';
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const byId=id=>products.find(p=>p.id===+id);
+const electro=products.filter(p=>p.cat!=='Digital');
+const filters=['Tout',...UNIVERS.map(u=>u.name),'Digital'];
 let active='Tout',query='';
 
-// ----- Catalogue -----
-const card=p=>`<article class="product"><div class="product-visual${p.art?' art':''}" style="--color:${p.color}">${p.img?`<img src="${COVERS+p.img}" alt="" loading="lazy">`:p.art?`<svg aria-hidden="true"><use href="#${p.art}"/></svg>`:`<div class="gift" style="--brand:${p.color}"><i></i><span>${p.logo}</span><small>${p.category}</small></div>`}${p.price===null?`<button class="add" data-ask="${p.id}" aria-label="Demander le prix : ${p.name}">Demander le prix</button>`:p.buy?`<a class="add" href="${CHARIOW+p.buy}" target="_blank" rel="noopener" aria-label="Acheter ${p.name}">Acheter</a>`:`<button class="add" data-add="${p.id}" aria-label="Ajouter ${p.name} au panier"><svg aria-hidden="true"><use href="#i-bag"/></svg>Ajouter</button>`}</div><h3>${p.name}</h3><p class="type">${p.type}</p>${p.price===null?'<p class="ask">Prix sur demande</p>':`<p class="price">${money(p.price)}</p>`}</article>`;
+// ----- Cartes -----
+const visual=(p,w=600,lazy=true)=>p.img?`<img src="${photo(p.img,w)}" alt=""${lazy?' loading="lazy"':''}>`:`<div class="gift" style="--brand:${p.color}"><i></i><span>${p.logo}</span><small>Digital</small></div>`;
+const priceTag=p=>p.price===null?'<p class="ask">Prix sur demande</p>':`<p class="price">${money(p.price)}${p.old?` <s>${money(p.old)}</s>`:''}</p>`;
+const card=p=>`<article class="product">
+ <div class="product-visual">${visual(p)}${p.badge?`<span class="badge">${p.badge}</span>`:''}</div>
+ <h3><button data-open="${p.id}">${p.name}</button></h3><p class="type">${p.line}</p>${priceTag(p)}</article>`;
+
+function renderTiles(){
+  $('#tiles').innerHTML=UNIVERS.map(u=>`<a class="tile" style="--tint:${u.tint}" href="#catalogue" data-go="${u.name}"><strong>${u.name}</strong><img class="pic" src="${photo(u.img,500)}" srcset="${photo(u.img,500)} 500w, ${photo(u.img,900)} 900w" sizes="(min-width:960px) 30vw, 66vw" alt="${u.alt}" loading="lazy"><span>Découvrir <svg class="go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>`).join('');
+}
 function renderProducts(){
-  $('#filters').innerHTML=filters.map(f=>`<button data-go="${f}" aria-pressed="${f===active||(f==='Électronique'&&products.some(p=>p.universe===f&&p.type===active))}">${f}</button>`).join('');
-  if(active==='Tout'&&!query){
-    $('#products').innerHTML=rails.map(r=>`<div class="rail-head"><h3>${r.title}</h3><button data-go="${r.go}">Voir tout</button></div><div class="rail${r.big?' big':''}" tabindex="0" role="group" aria-label="${r.title}">${products.filter(r.has).map(card).join('')}</div>`).join('');
-    return;
-  }
-  const found=products.filter(p=>(active==='Tout'||p.category===active||p.universe===active||p.type===active)&&plain(p.name+p.type+p.category).includes(plain(query)));
+  $('#filters').innerHTML=filters.map(f=>`<button data-go="${f}" aria-pressed="${f===active}">${f}</button>`).join('');
+  const pool=query?products:active==='Tout'?electro:products.filter(p=>p.cat===active);
+  const found=pool.filter(p=>plain(p.name+' '+p.line+' '+p.cat).includes(plain(query)));
   $('#products').innerHTML=found.length?`<div class="grid">${found.map(card).join('')}</div>`:'<p class="none">Aucun produit trouvé. <button data-go="Tout">Voir toute la boutique</button></p>';
 }
 function go(filter){active=filter;query='';$('#search').value='';renderProducts()}
 
+function renderPacks(){
+  $('#packs').innerHTML=PACKS.map((k,i)=>{const items=k.items.map(byId).filter(Boolean);return `<article class="pack" style="--tint:${k.tint}">
+   <div class="pack-pics">${items.map(p=>`<img src="${photo(p.img,300)}" alt="" loading="lazy">`).join('')}</div>
+   <h3>${k.name}</h3><p>${k.text}</p>
+   <ul>${items.map(p=>`<li><svg aria-hidden="true"><use href="#i-check"/></svg>${p.name}</li>`).join('')}</ul>
+   <div class="pack-foot">${k.price===null?'<span class="ask">Prix du pack sur demande</span>':`<strong>${money(k.price)}</strong>`}<button class="button primary small" data-pack="${i}">Je veux ce pack</button></div></article>`}).join('');
+}
+function renderBrands(){const b=BRANDS.map(x=>`<span>${x}</span>`).join('');$('#brands').innerHTML=`<p>${b}</p><p aria-hidden="true">${b}</p>`}
+function renderAvis(){
+  if(!AVIS.length)return;
+  $('#avisZone').hidden=false;
+  $('#avis').innerHTML=AVIS.map(a=>`<figure><blockquote>« ${a.texte} »</blockquote><figcaption><b>${a.nom}</b>${a.lieu?` · ${a.lieu}`:''}</figcaption></figure>`).join('');
+}
+
+// ----- Fiche produit -----
+let ficheColor='';
+function renderFiche(p){
+  ficheColor=p.colors?.[0]||'';
+  $('#ficheCat').textContent=p.cat;
+  const pairs=(p.with||[]).map(byId).filter(Boolean);
+  $('#ficheBody').innerHTML=`
+   <div class="fiche-visual">${visual(p,900,false)}${p.badge?`<span class="badge">${p.badge}</span>`:''}</div>
+   <h2 id="ficheNom">${p.name}</h2><p class="type">${p.line}</p>
+   ${p.cat!=='Digital'?'<ul class="chips"><li>Neuf</li><li>Conseil avant l’achat</li><li>Commande WhatsApp</li></ul>':''}
+   <div class="fiche-price">${priceTag(p)}</div>
+   ${p.colors?.length?`<div class="colors"><p>Couleur : <b id="ficheColorName">${ficheColor}</b></p><div role="group" aria-label="Couleur">${p.colors.map((c,i)=>`<button data-color="${c}" aria-pressed="${i===0}">${c}</button>`).join('')}</div></div>`:''}
+   ${p.specs?`<ul class="specs">${p.specs.map(s=>`<li><svg aria-hidden="true"><use href="#i-check"/></svg>${s}</li>`).join('')}</ul>`:''}
+   <div class="fiche-actions">${p.buy?`<a class="button primary" href="${CHARIOW+p.buy}" target="_blank" rel="noopener">Acheter <svg><use href="#i-arrow"/></svg></a>`:`<button class="button primary" data-order="${p.id}"><svg><use href="#i-chat"/></svg>Commander sur WhatsApp</button><button class="button ghost" data-add="${p.id}"><svg><use href="#i-bag"/></svg>Ajouter au panier</button>`}</div>
+   ${pairs.length?`<h3 class="pairs-title">Souvent achetés ensemble</h3><div class="pairs">${pairs.map(q=>`<button class="pair" data-open="${q.id}"><img src="${photo(q.img,200)}" alt=""><span><b>${q.name}</b><small>${q.price===null?'Prix sur demande':money(q.price)}</small></span></button>`).join('')}</div>`:''}`;
+}
+function openFiche(id,button){
+  const p=byId(id);if(!p)return;
+  renderFiche(p);
+  const fiche=$('#fiche');
+  if(fiche.classList.contains('open')){fiche.scrollTop=0;fiche.querySelector('[data-close]').focus();return}
+  openPanel(fiche,button);
+}
+
 // ----- Panier (gardé sur l'appareil du client) -----
 let cart={};
-try{cart=JSON.parse(localStorage.getItem('ibs-cart'))||{}}catch{}
-const lines=()=>products.filter(p=>p.price!==null&&cart[p.id]>0).map(p=>({...p,qty:cart[p.id]}));
-const total=()=>lines().reduce((sum,p)=>sum+p.price*p.qty,0);
-function change(id,step){
-  cart[id]=(cart[id]||0)+step;if(cart[id]<1)delete cart[id];
-  try{localStorage.setItem('ibs-cart',JSON.stringify(cart))}catch{}
+try{cart=JSON.parse(localStorage.getItem('ibs-cart2'))||{}}catch{}
+const lines=()=>Object.entries(cart).map(([key,qty])=>{const [id,color]=key.split('|');const p=byId(id);return p&&qty>0?{...p,key,color,qty}:null}).filter(Boolean);
+const total=()=>lines().reduce((s,p)=>s+(p.price||0)*p.qty,0);
+function change(key,step){
+  cart[key]=(cart[key]||0)+step;if(cart[key]<1)delete cart[key];
+  try{localStorage.setItem('ibs-cart2',JSON.stringify(cart))}catch{}
   renderCart();
 }
 function renderCart(){
-  const items=lines();
-  $('#cartCount').textContent=items.reduce((n,p)=>n+p.qty,0);
+  const items=lines(),unknown=items.some(p=>p.price===null);
+  const count=items.reduce((n,p)=>n+p.qty,0);$('#cartCount').textContent=count;$('#cartCount').hidden=!count;
   $('#cartEmpty').hidden=items.length>0;$('#cartFooter').hidden=!items.length;
-  $('#cartItems').innerHTML=items.map(p=>`<div class="cart-item"><div class="cart-dot" style="--color:${p.color}"></div><div><b>${p.name}</b><span>${money(p.price*p.qty)}</span></div><div class="qty"><button data-step="-1" data-id="${p.id}" aria-label="Retirer un ${p.name}">−</button><b>${p.qty}</b><button data-step="1" data-id="${p.id}" aria-label="Ajouter un ${p.name}">+</button></div></div>`).join('');
-  $('#cartTotal').textContent=money(total());
+  $('#cartItems').innerHTML=items.map(p=>`<div class="cart-item">${p.img?`<img src="${photo(p.img,160)}" alt="">`:`<div class="cart-dot" style="--color:${p.color}"></div>`}<div><b>${p.name}</b><span>${p.color&&p.cat!=='Digital'?p.color+' · ':''}${p.price===null?'Prix à confirmer':money(p.price*p.qty)}</span></div><div class="qty"><button data-step="-1" data-key="${p.key}" aria-label="Retirer un ${p.name}">−</button><b>${p.qty}</b><button data-step="1" data-key="${p.key}" aria-label="Ajouter un ${p.name}">+</button></div></div>`).join('');
+  $('#cartTotal').textContent=unknown&&!total()?'À confirmer':money(total())+(unknown?' +':'');
+  $('#cartNote').hidden=!unknown;
 }
 
 // ----- WhatsApp -----
@@ -77,47 +177,53 @@ function whatsapp(text){
   if(!WHATSAPP)return toast('Le numéro WhatsApp n’est pas encore configuré');
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,'_blank','noopener');
 }
-$('#checkout').onclick=()=>whatsapp(`Bonjour IBS Store, je souhaite commander :\n${lines().map(p=>`- ${p.qty} x ${p.name} (${p.type}) : ${money(p.price*p.qty)}`).join('\n')}\nTotal : ${money(total())}`);
+$('#checkout').onclick=()=>whatsapp(`Bonjour IBS Store, je souhaite commander :\n${lines().map(p=>`- ${p.qty} x ${p.name}${p.color&&p.cat!=='Digital'?` (${p.color})`:''} : ${p.price===null?'prix à confirmer':money(p.price*p.qty)}`).join('\n')}${total()?`\nTotal connu : ${money(total())}`:''}`);
 document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>whatsapp('Bonjour IBS Store, j’ai une question.'));
 
-// ----- Conseiller -----
+// ----- Trouver mon téléphone -----
 const questions=[
- {key:'goal',title:'Que cherchez-vous ?',options:[['learn','Me former'],['fun','Me divertir'],['work','Travailler'],['gift','Offrir un cadeau'],['gear','M’équiper']]},
- {key:'budget',title:'Quel est votre budget ?',options:[[25000,'Jusqu’à 25 000 GNF'],[100000,'Jusqu’à 100 000 GNF'],[Infinity,'Plus de 100 000 GNF']]}
+ {title:'Qu’est-ce qui compte le plus pour vous ?',options:[['photo','Les photos et vidéos'],['jeux','Les jeux et les films'],['batterie','Une batterie qui dure'],['simple','Appels, WhatsApp, simple']]},
+ {title:'Quel est votre budget ?',options:[['eco','Petit budget'],['mid','Budget moyen'],['top','Haut de gamme']]}
 ];
 let answers=[];
 function renderQuiz(){
-  // Les appareils n'ont pas encore de prix : pas de question de budget dans ce cas.
-  const gear=answers[0]==='gear',done=answers.length===2||gear;
-  if(!done){
+  if(answers.length<2){
     const q=questions[answers.length];
-    $('#quiz').innerHTML=`<h3>${q.title}</h3><div class="options">${q.options.map((o,i)=>`<button data-answer="${i}">${o[1]}</button>`).join('')}</div>${answers.length?'<button class="link" data-restart>Recommencer</button>':''}`;
+    $('#quiz').innerHTML=`<p class="step">Question ${answers.length+1} sur 2</p><h3>${q.title}</h3><div class="options">${q.options.map((o,i)=>`<button data-answer="${i}">${o[1]}</button>`).join('')}</div>${answers.length?'<button class="link" data-restart>Recommencer</button>':''}`;
     return;
   }
-  const match=products.filter(p=>p.goals.includes(answers[0])),within=gear?match:match.filter(p=>p.price<=answers[1]).sort((a,b)=>b.price-a.price);
-  const list=within.length?within:[...match].sort((a,b)=>a.price-b.price).slice(0,1);
-  $('#quiz').innerHTML=`<h3>${within.length?'Voici notre sélection':'Rien dans ce budget, le plus proche :'}</h3><div class="rail" tabindex="0" role="group" aria-label="Produits conseillés">${list.slice(0,4).map(card).join('')}</div><button class="link" data-restart>Recommencer</button>`;
+  const [use,tier]=answers,phones=products.filter(p=>p.cat==='Téléphones');
+  let list=phones.filter(p=>p.uses?.includes(use)&&p.tier===tier),exact=list.length>0;
+  if(!exact)list=phones.filter(p=>p.uses?.includes(use)||p.tier===tier);
+  const label=(i,v)=>questions[i].options.find(o=>o[0]===v)[1].toLowerCase();
+  $('#quiz').innerHTML=`<h3>${exact?'Nos suggestions pour vous':'Les modèles les plus proches'}</h3><div class="rail" tabindex="0" role="group" aria-label="Téléphones conseillés">${(list.length?list:phones).map(card).join('')}</div>
+   <div class="quiz-foot"><button class="button primary" data-advice><svg><use href="#i-chat"/></svg>Demander conseil sur WhatsApp</button><button class="link" data-restart>Recommencer</button></div>`;
+  $('#quiz').dataset.summary=`Bonjour IBS Store, je cherche un téléphone. Pour moi le plus important : ${label(0,use)}. Mon budget : ${label(1,tier)}. Que me conseillez-vous ?`;
 }
 
 // ----- Panneaux -----
 let opener=null;
-function openPanel(panel,button){closePanels();opener=button;panel.inert=false;panel.classList.add('open');$('#overlay').classList.add('show');document.body.classList.add('locked');$('#menuButton').setAttribute('aria-expanded',panel.id==='menuPanel');panel.querySelector('[data-close]').focus()}
-function closePanels(){document.querySelectorAll('.panel').forEach(p=>{p.classList.remove('open');p.inert=true});$('#overlay').classList.remove('show');document.body.classList.remove('locked');$('#menuButton').setAttribute('aria-expanded','false');if(opener)opener.focus({preventScroll:true});opener=null}
+function openPanel(panel,button){closePanels(true);opener=button;panel.inert=false;panel.classList.add('open');$('#overlay').classList.add('show');document.body.classList.add('locked');$('#menuButton').setAttribute('aria-expanded',panel.id==='menuPanel');panel.scrollTop=0;panel.querySelector('[data-close]').focus()}
+function closePanels(keep){document.querySelectorAll('.panel').forEach(p=>{p.classList.remove('open');p.inert=true});$('#overlay').classList.remove('show');document.body.classList.remove('locked');$('#menuButton').setAttribute('aria-expanded','false');if(!keep&&opener&&document.contains(opener))opener.focus({preventScroll:true});if(!keep)opener=null}
 $('#menuButton').onclick=e=>openPanel($('#menuPanel'),e.currentTarget);
 $('#cartButton').onclick=e=>openPanel($('#cartPanel'),e.currentTarget);
-$('#overlay').onclick=closePanels;
+$('#overlay').onclick=()=>closePanels();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanels()});
 
 let toastTimer;
 function toast(text){$('#toast').textContent=text;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2400)}
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-add],[data-ask],[data-step],[data-go],[data-answer],[data-restart],[data-close],.panel a');
+  const t=e.target.closest('[data-open],[data-add],[data-order],[data-color],[data-pack],[data-advice],[data-step],[data-go],[data-answer],[data-restart],[data-close],.panel a');
   if(!t)return;
   const d=t.dataset;
-  if(d.add){change(+d.add,1);toast('Ajouté au panier')}
-  if(d.ask){const p=products.find(p=>p.id===+d.ask);whatsapp(`Bonjour IBS Store, je suis intéressé(e) par ce produit : ${p.name}. Quels modèles avez-vous et à quel prix ?`)}
-  if(d.step){change(+d.id,+d.step);(document.querySelector(`[data-id="${d.id}"][data-step="${d.step}"]`)||$('#cartPanel [data-close]')).focus()}
+  if(d.open)openFiche(d.open,t);
+  if(d.color){ficheColor=d.color;t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));$('#ficheColorName').textContent=d.color}
+  if(d.add){const p=byId(d.add);change(`${p.id}|${p.cat==='Digital'?'':ficheColor}`,1);toast('Ajouté au panier')}
+  if(d.order){const p=byId(d.order);whatsapp(`Bonjour IBS Store, je souhaite commander : ${p.name}${ficheColor?` (${ficheColor})`:''}. ${p.price===null?'Quel est le prix et est-il disponible ?':`Prix affiché : ${money(p.price)}.`}`)}
+  if(d.pack){const k=PACKS[+d.pack];whatsapp(`Bonjour IBS Store, je suis intéressé(e) par le ${k.name} (${k.items.map(byId).map(p=>p.name).join(', ')}). Quel est son prix ?`)}
+  if('advice' in d)whatsapp($('#quiz').dataset.summary);
+  if(d.step){change(d.key,+d.step);(document.querySelector(`[data-key="${d.key}"][data-step="${d.step}"]`)||$('#cartPanel [data-close]')).focus()}
   if(d.go)go(d.go);
   if(d.answer){answers.push(questions[answers.length].options[+d.answer][0]);renderQuiz()}
   if('restart' in d){answers=[];renderQuiz()}
@@ -135,12 +241,10 @@ if(vu)portail.remove();else{document.body.classList.add('locked');$('#entrer').f
 // ----- Accueil de saison : du 1er décembre au 5 janvier -----
 const now=new Date(),festive=now.getMonth()===11||(now.getMonth()===0&&now.getDate()<=5);
 if(festive){
-  document.body.classList.add('season');
+  $('#heroEyebrow').textContent='Idées cadeaux';
   $('#heroTitle').innerHTML='Les fêtes, <em>version connectée.</em>';
   $('#heroLead').textContent='Téléphones, écouteurs, montres, enceintes : offrez un cadeau qui servira tous les jours.';
 }
-// ----- Bandeau des marques -----
-const brands=['Netflix','Spotify','Canva','Google Play','Microsoft 365','Steam','YouTube','Apple'].map(b=>`<span>${b}</span>`).join('');
-$('#brands').innerHTML=`<p>${brands}</p><p aria-hidden="true">${brands}</p>`;
 
-renderProducts();renderCart();renderQuiz();
+$('#favoris').innerHTML=products.filter(p=>p.fav).map(card).join('');
+renderTiles();renderProducts();renderPacks();renderBrands();renderAvis();renderCart();renderQuiz();
